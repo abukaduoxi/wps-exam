@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WPS二级考试刷题（卡多希） - 精选300题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ffd700;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .question-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .question-number {
+            background: #f0f0f0;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .category-tag {
+            background: #e8f5e9;
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            font-size: 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Microsoft YaHei', sans-serif;
+            color: #333;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #667eea;
+            background: #f0f3ff;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .option-btn.selected-correct {
+            background: #c8e6c9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+
+        .option-btn.selected-wrong {
+            background: #ffcdd2;
+            border-color: #f44336;
+            color: #c62828;
+        }
+
+        .option-btn.correct-highlight {
+            background: #c8e6c9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.9;
+        }
+
+        .feedback {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.correct {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+        }
+
+        .feedback.wrong {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            color: #c62828;
+        }
+
+        .feedback-icon {
+            font-size: 24px;
+        }
+
+        .feedback-text {
+            font-size: 16px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Microsoft YaHei', sans-serif;
+            min-width: 120px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .jump-box {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .jump-input {
+            width: 80px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Microsoft YaHei', sans-serif;
+            text-align: center;
+        }
+
+        .jump-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .note {
+            background: #fff3e0;
+            padding: 10px;
+            border-radius: 8px;
+            color: #f57c00;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>📚 WPS二级考试刷题</h1>
+            <p>精选300题 · 随时随地练习</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- 主要内容 -->
+        <div class="main-content">
+            <!-- 题目信息 -->
+            <div class="question-info">
+                <span class="question-number" id="questionNumber">第 1/300 题</span>
+                <span class="category-tag" id="categoryTag">WPS综合应用</span>
+            </div>
+
+            <!-- 题目 -->
+            <div class="question-text" id="questionText">
+                加载题目中...
+            </div>
+
+            <!-- 选项 -->
+            <div class="options" id="optionsContainer">
+                <!-- 选项会通过JavaScript动态生成 -->
+            </div>
+
+            <!-- 反馈信息 -->
+            <div class="feedback" id="feedback" style="display: none;">
+                <span class="feedback-icon" id="feedbackIcon">✓</span>
+                <span class="feedback-text" id="feedbackText"></span>
+            </div>
+
+            <!-- 按钮组 -->
+            <div class="buttons">
+                <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">◀ 上一题</button>
+                <button class="btn btn-secondary" id="resetBtn" onclick="resetQuestion()">🔄 重置本题</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">下一题 ▶</button>
+
+                <!-- 跳转框 -->
+                <div class="jump-box">
+                    <input type="number" class="jump-input" id="jumpInput" placeholder="题号" min="1" max="300">
+                    <button class="btn btn-secondary" onclick="jumpToQuestion()">跳转</button>
+                </div>
+            </div>
+
+            <!-- 统计信息 -->
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="answeredCount">0</span>
+                    <span class="stat-label">已答题</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="correctCount">0</span>
+                    <span class="stat-label">正确</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="wrongCount">0</span>
+                    <span class="stat-label">错误</span>
+                </div>
+            </div>
+
+            <!-- 提示信息 -->
+            <div class="note">
+                💡 点击选项答题：绿色为正确答案，红色为错误答案
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            © 2026 WPS二级考试刷题小程序 （请结合PDF学习，学艺不精，不保证100%正确）
+        </div>
+    </div>
+
+    <script>
+        // ==================== 题库数据 ====================
+        const questions = [
+            // 1-1 WPS综合应用（上）1-21题
+            {
+                q: "1. WPS云文档中若要将被他人误编辑的团队文档恢复到原始状态，正确的操作是",
+                options: ["A.通过历史版本恢复", "B.从最近访问列表找回", "C.通过分享链接找回", "D.在回收站中找回"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "2. 下列与WPS文档标签相关的说法中，错误的是",
+                options: ["A.重要文档可以通过'固定标签'命令固定在标签栏左侧", "B.通过文档标签，可以方便文档的归类放置", "C.通过文档标签，可以快速切换文档", "D.按住组合键Alt+Tab不放，可以实现在当前窗口所有标签之间的轮流切换"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "3. 下列关于WPS基础设置的描述，错误的是",
+                options: ["A.用户可通过'皮肤中心'自定义WPS界面的皮肤", "B.开启'退出时保存工作状态'设置，在下次启动WPS时可恢复当前标签和编辑状态", "C.WPS三组件内的网页链接仅能通过WPS浏览器打开", "D.用户可通过'兼容设置'修改默认存储格式、文件打开方式等"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "4. WPSPDF支持导出多种格式，下列不属于支持的导出格式是",
+                options: ["A.PDF转PSD", "B.PDF转纯文本", "C.PDF转Excel", "D.PDF转图片"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "5. 下列关于 WPS PDF 的描述，正确的是",
+                options: ["A.自动滚动可设置任意倍速度", "B.在自动滚动中，负倍数为向下阅读，正倍数为向上阅读", "C.PDF签名只提供两种签名方式：图片签名、手写签名", "D.支持拆分和合并PDF文档"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "6. 当标签栏打开了许多文档标签，以下哪个操作不是切换文档标签的方式",
+                options: ["A.点击标签栏的标签切换", "B.通过【Ctrl+Tab】组合键切换", "C.点击窗口的状态栏进行切换", "D.通过系统任务栏悬停时展开的缩略图进行切换"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "7. 在使用WPS云文档多人在线协作模式时，以下错误的是",
+                options: ["A.可查看当前在线的编辑人员", "B.在线协作界面功能和WPS客户端完全一致", "C.可通过历史版本查看各个保存版本", "D.文档内容自动实时保存"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "8. 在WPS首页的文件列表中，为了方便打开一些常用的文档，以下操作错误的是",
+                options: ["A.添加'星标'", "B.固定到'常用'", "C.添加到'快速访问'", "D.在全局搜索框中搜索文档"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "9. 在标签栏中打开了多个文档，下列切换文档标签的方法错误的是",
+                options: ["A.点击标签栏的标签", "B.选择系统任务栏的文档略缩图", "C.按Ctrl+Tab快捷键", "D.按Shift+Tab快捷键"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "10. 下列关于WPS中PDF图片资源压缩的描述，正确的是",
+                options: ["A.压缩等级划分中高清级的压缩力度是最大的", "B.压缩等级划分中普通级的压缩力度是最大的", "C.每次只能压缩一个文件", "D.压缩等级划分中标准级的压缩力度是最大的"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "11. PDF支持的批注形式不包括",
+                options: ["A.文字批注", "B.形状批注", "C.测量工具", "D.编辑图片"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "12. WPS应用中心提供了多种实用办公软件和服务。下列不属于WPS应用中心的是",
+                options: ["A.图片转文字", "B.智能制作简谱", "C.稻壳商城", "D.论文查重"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "13. 误删除了云文档中某个文件时，可以将其找回的功能是",
+                options: ["A.历史版本", "B.同步文件夹", "C.云回收站", "D.共享文件夹"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "14. WPS 各组件均包含的选项卡是",
+                options: ["A.动画选项卡", "B.公式选项卡", "C.审阅选项卡", "D.数据选项卡"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "15. 下列关于WPS文档标签的描述错误的是",
+                options: ["A.每个文档标签只能对应一个独立窗口", "B.一个窗口可以同时展示多个文档标签", "C.支持固定标签操作", "D.支持批量关闭操作"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "16. 在阅读PDF文件时，可以查看书签目录和缩略图的区域是",
+                options: ["A.左侧导航栏区域", "B.文档标签区域", "C.底部任务栏区域", "D.文档显示区域"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "17. WPS 首页的最近列表中，包含的内容是",
+                options: ["A.最近打开过的文档", "B.最近访问过的文件夹", "C.最近浏览过的网页", "D.最近联系过的同事"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "18. WPS 首页的共享列表中，不包含的内容为",
+                options: ["A.其他人通过 WPS 共享给我的文件夹", "B.在操作系统中设置为'共享'属性的文件夹", "C.其他人通过 WPS 共享给我的文件", "D.我通过 WPS 共享给其他人的文件"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "19. 在 WPS 中，可以对 PDF 文件的内容添加批注，但不包含",
+                options: ["A.注解", "B.音频批注", "C.文字批注", "D.形状批注"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "20. WPS 可以对 PDF 页面进行的操作不包括",
+                options: ["A.将部分页面提取为独立 PDF 文件", "B.删除部分页面", "C.设置页面边距", "D.插入空白页"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "21. 要在多个设备间同步最近打开过的文件，正确的操作方法是",
+                options: ["A.开启'同步'选项", "B.使用'历史版本'功能", "C.使用'分享'功能", "D.设置'同步文件夹'"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            // 1-2 WPS综合应用（中）22-41题
+            {
+                q: "22. 关于WPS首页的全局搜索框，描述正确的是",
+                options: ["A.只能搜索本地计算机的文档", "B.只能搜索云文档", "C.不支持直接访问网址", "D.通过全文检索关键词，可以搜索云文档"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "23. 在WPS中可以创建多种类型的PDF签名，不支持的是",
+                options: ["A.语音签名", "B.文字签名", "C.图片签名", "D.手写签名"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "24. 在WPS中打开PDF文件，通过左侧导航窗格无法查看的文档信息是",
+                options: ["A.书签", "B.缩略图", "C.文档历史版本", "D.文档附件"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "25. 关于WPS云文档，描述错误的是",
+                options: ["A.云文档支持多人实时在线共同编辑", "B.云文档可以预览和恢复历史版本", "C.云文档需要通过WPS Office客户端进行编辑", "D.云文档可以通过链接分享给他人"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "26. 下面关于云文档的说法中，错误的是",
+                options: ["A.云文档是WPS为用户提供的硬盘文档储存服务", "B.用户可以将文档保存在其中，跨设备无缝同步和访问", "C.在开启文档云同步后，可在所有登录了同一账号的设备上无缝同步和访问打开过的文档", "D.云文档可以通过链接的形式分享给其他用户"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "27. 在WPS整合窗口模式下，不支持的文档切换方法是",
+                options: ["A.通过Alt+Tab组合键快捷切换", "B.直接点击WPS标签栏的对应标签进行切换", "C.通过Ctrl+Tab组合键快捷切换", "D.通过系统任务栏按钮悬停时展开的缩略图进行切换"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "28. 在WPS中，PDF文件不支持的保护形式是",
+                options: ["A.文档打开密码", "B.文档保存密码", "C.文档编辑密码", "D.电子证书签名"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "29. 下列关于WPS云办公服务说法错误的是",
+                options: ["A.可以实现文档的安全管理", "B.可以让电子文档实现同步更新，但必须是同一个终端", "C.可以实现多人实时在线协作编辑", "D.可以打破终端、时间、地理和文档处理环节的限制"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "30. WPS不支持的操作是",
+                options: ["A.屏幕录制", "B.图片转文字", "C.PDF转视频", "D.PDF转图片"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "31. 默认情况下，WPS文档都以标签形式打开。下列有关标签的叙述中，错误的是",
+                options: ["A.重要文档可以使用'固定标签'命令将其固定在标签栏的左侧", "B.被固定的标签不显示'关闭'按钮", "C.通过拖动标签操作，可以调整文档标签的位置", "D.使用Shift+Tab组合键，可以实现在标签之间的轮流切换"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "32. WPS首页，文档列表区域的默认展示为'最近列表'。下列关于'最近列表'叙述中，错误的是",
+                options: ["A.用户可直接从最近列表找到打开过的文档，快速延续上次未完成的文档处理工作，无需再去目录中检索", "B.开启文档云同步后，用户在各个登录设备上打开过的文档，将实时更新到最近列表，方便用户跨设备访问同一文档", "C.访问过的文件默认按文件名排序", "D.最近列表的访问记录跟随用户账号，退出账号后其他人不可查看和访问"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "33. WPS中，将PDF文件转为文档格式时，不支持的格式为",
+                options: ["A.dotx", "B.doc", "C.RTF", "D.docx"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "34. 下列关于WPS'远程会议'的叙述中，错误的是",
+                options: ["A.会议发起人可以在需要时锁定会议，禁止其他人加入会议", "B.会议发起人可以将他人移出会议", "C.只有会议发起人可以演示文档", "D.可以通过二维码方式邀请他人加入会议"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "35. 下列关于WPS'协同编辑'的叙述中，错误的是",
+                options: ["A.多人可以同时编辑同一文档", "B.只有'协同编辑'发起人可以查看当前文档的在线协作人员", "C.参与人可以随时收到更新的消息通知", "D.参与人可以随时查看文档的协作记录"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "36. 下列关于在WPS中管理PDF页面的描述，错误的是",
+                options: ["A.支持替换或删除页面", "B.支持提取或插入页面", "C.支持合并或拆分页面", "D.尚不支持裁剪或分割页面"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "37. WPS中提供了多种PDF处理工具，下列无需联网即可使用的是",
+                options: ["A.PDF转Word", "B.全文翻译", "C.文档加密（密码加密）", "D.提取文字（从扫描件）"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "38. 下列关于在WPS中新建PDF文件的描述，错误的是",
+                options: ["A.支持从扫描仪新建PDF", "B.支持从文件新建PDF", "C.支持新建空白页", "D.支持从视频新建PDF"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "39. 若要编辑WPS云文档中的文件，下列说法错误的是",
+                options: ["A.云文档无需下载到本地即可直接调用WPS客户端进行编辑", "B.云文档必须下载到本地之后才能调用WPS客户端进行编辑", "C.云文档可以在网页中进行多人实时在线协作编辑", "D.云文档无需依赖本地WPS客户端亦可网页端编辑"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "40. 下列关于WPS工作窗口管理模式的描述，错误的是",
+                options: ["A.多组件模式是按文件类型分窗口组织文档标签", "B.整合模式支持将多窗口多标签自由拆分与组合", "C.多组件模式支持标签列表保存为工作区跨设备同步", "D.整合模式支持标签列表保存为工作区跨设备同步"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "41. 下列关于WPS中工作窗口模式和文档标签管理的描述，错误的是",
+                options: ["A.WPS中所有的文档都默认以标签的形式打开", "B.WPS在整合模式下，每个工作窗口都有独立的标签列表，称之为工作区", "C.WPS多个文档标签默认在工作窗口顶部的标签栏中显示", "D.WPS在多组件模式下，每个工作窗口都有独立的标签列表，称之为工作区"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            // 1-3 WPS综合应用（下）42-61题
+            {
+                q: "42. WPS 中提供了多种 PDF 页面管理功能，下列描述错误的是",
+                options: ["A.支持提取部分页面生成一个新的 PDF 文件", "B.支持将其他 PDF 文件中的页面插入到本文件中", "C.支持统一旋转整个文档，无法旋转单个页面", "D.支持使用其它 PDF 文件中的页面替换本文件中的页面"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "43. WPS 工作界面的底部有状态栏，下面不包含在状态栏的是",
+                options: ["A.状态信息区", "B.视图切换按钮", "C.缩放比例控制区", "D.任务窗格"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "44. WPS 工作界面的顶部标签栏中，尚不支持的操作是",
+                options: ["A.查看日历", "B.新建标签", "C.登录账号", "D.关闭窗口"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "45. 关于 WPS 的文档标签，说法正确的是",
+                options: ["A.可以固定在标签栏右侧", "B.可以固定在标签栏左侧", "C.可以固定在标签栏中间", "D.不可以固定"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "46. WPS 内置的 PDF 组件，简称为 WPS PDF。下列叙述中，错误的是",
+                options: ["A.WPS PDF 支持对 PDF 文件进行阅读、批注、编辑等操作", "B.WPS PDF 不支持对 PDF 文件进行加密保护", "C.WPS PDF 支持将 PDF 文件转换为 Word、Excel 等格式", "D.WPS PDF 支持对 PDF 文件进行拆分与合并"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "47. 在 WPS 云办公中，说法正确的是",
+                options: ["A.通过链接分享的文件，可以设置链接有效时间", "B.WPS 云文档一旦删除，就不能被找回", "C.WPS 云文档一旦保存，就不能查看既往的版本", "D.通过链接分享的文件，不可以进行权限管控"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "48. WPS 云办公关于设置分享权限层级的说法中，错误的是",
+                options: ["A.可以设置为任何人", "B.可以设置为本企业成员", "C.可以设置为仅指定人", "D.可以设置为管理员"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "49. 下列关于WPS网盘的描述中，错误的是",
+                options: ["A.用户可以通过本机资源管理器中的'WPS网盘'管理云空间中的文件", "B.在WPS网盘中管理文件时，可以进行拖拽移动操作", "C.双击WPS网盘中的文件可将其打开，但此过程中该文件不会下载到本地设备", "D.WPS网盘中存储的文件，不占用用户设备的磁盘空间"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "50. 下列关于WPS云办公的叙述中，错误的是",
+                options: ["A.登录账号的个人用户，可在WPS首页查看账号的云空间使用情况", "B.电脑中处于编辑状态的文件，不可以通过'另存为'功能保存到云空间", "C.存储在电脑上的文件可以上传至云空间", "D.用户注册WPS账号，将自动获得个人专属云空间"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "51. 下列说法中，错误的是",
+                options: ["A.快速访问工具栏可以放置在功能区之下", "B.快速访问工具栏不可以作为浮动工具栏显示", "C.快速访问工具栏中放置的高频使用命令，可以方便用户快速操作", "D.用户可以自定义快速访问工具栏中命令按钮"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "52. 为适应PDF文件中不同页面尺寸的阅读体验。WPSPDF提供了多种视图布局方式，但不支持",
+                options: ["A.单页连续阅读", "B.双页连续阅读", "C.多页连续阅读", "D.独立封面阅读"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "53. 为方便用户对页面内容快速标记，WPSPDF提供了'随意画'功能，但该功能不包括",
+                options: ["A.画曲线", "B.画横线", "C.画竖线", "D.画矩形"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "54. 下面关于WPS云办公的叙述中，错误的是",
+                options: ["A.WPS的云服务可以实现文档云同步，但无法实现文件夹云同步", "B.双击WPS网盘中的文件，文件将自动从云端下载到本地设备后打开", "C.WPS提供的桌面云同步功能，可以使多台设备的桌面文件保持一致", "D.WPS云提供了云回收站功能"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            {
+                q: "55. WPS 首页是为用户准备的工作起始页，下列关于 WPS 首页的描述错误的是",
+                options: ["A.可新建文档", "B.可查看最近使用过的文档", "C.可查看日历", "D.可查看书签"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "56. 下列关于PDF格式文件的描述错误的是",
+                options: ["A.PDF文件是一种版式文档", "B.PDF文件具备跨系统、跨平台显示的一致性", "C.PDF文件支持电子签名", "D.PDF文件内容无法被编辑"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "57. 存储在云空间中的文档多次修改后，如果想找回某个版本，可以使用的功能是",
+                options: ["A.最近访问", "B.云回收站", "C.历史版本", "D.文档云同步"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "58. 下列说法错误的是",
+                options: ["A.快速访问工具栏支持添加常用命令", "B.快速访问工具栏支持自定义快捷键", "C.快速访问工具栏可以调整命令顺序", "D.快速访问工具栏可以调整访问位置"],
+                correct: "B",
+                category: "WPS综合应用"
+            },
+            {
+                q: "59. 下列关于WPS打印PDF文件的描述，正确的是",
+                options: ["A.只能将页面内容打印出来，批注和注释不能打印", "B.可以将页面内容和批注打印出来，注释不能打印", "C.可以将页面内容和注释打印出来，批注不能打印", "D.页面内容、批注和注释都可以打印出来"],
+                correct: "D",
+                category: "WPS综合应用"
+            },
+            {
+                q: "60. 在WPSPDF中，不能够通过导航窗格查看和管理的是",
+                options: ["A.文档的书签", "B.缩略图", "C.视频", "D.附件"],
+                correct: "C",
+                category: "WPS综合应用"
+            },
+            {
+                q: "61. 下列关于WPS文字章节导航功能的描述，错误的是",
+                options: ["A.可以快速创建书签", "B.可以快速准确定位文档", "C.可以快速调整文档章节结构", "D.可以对节进行合并、删除或重命名操作"],
+                correct: "A",
+                category: "WPS综合应用"
+            },
+            // 2-1 WPS文字选择题 62-95题
+            {
+                q: "62. WPS 中的'取色器'功能可以实现的操作不包括",
+                options: ["A.提取 WPS 工作窗口以外的颜色", "B.提取图片中的颜色", "C.提取多种颜色并混合成新颜色", "D.提取图形中的颜色"],
+                correct: "C",
+                category: "WPS文字"
+            },
+            {
+                q: "63. 当文档丢失时，可以尝试下面哪个功能找回文档",
+                options: ["A.在文档编辑界面的文件菜单中，点击'备份与恢复'", "B.在文档编辑界面的文件菜单中，点击'选项'", "C.在开始选项卡中，点击'备份与恢复'", "D.以上方式均可"],
+                correct: "A",
+                category: "WPS文字"
+            },
+            {
+                q: "64. WPS 文字文档中填写合同时需要将小写数字金额转换为人民币汉字大写，错误的操作是",
+                options: ["A.插入编号并选择'壹元整...'数字格式", "B.在 WPS 表格中应用'人民币大写'数字格式后再复制到文字文档", "C.插入公式域并选择'人民币大写'数字格式", "D.只能通过输入法特殊键入"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            {
+                q: "65. 小明需要将 WPS 文字文档内容以稿纸格式输出，最优的操作方法是",
+                options: ["A.适当调整文档内容的字体和段落格式，然后将其直接打印到稿纸上", "B.利用'稿纸设置'功能", "C.利用'文档网格'功能", "D.利用'插入表格'功能绘制稿纸，然后将文字内容复制到表格中"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "66. 关于 WPS 文字中的'自动图文集'，错误的说法是",
+                options: ["A.自动图文集是一种文档部件，可以将文档中指定内容封装保存", "B.自动图文集是一组能够嵌入文档的代码指令", "C.自动图文集是共享文档中已有内容的一种手段", "D.自动图文集中的词条可以重复应用"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "67. WPS 文字中，针对设置段落间距的操作，下列说法正确的是",
+                options: ["A.一旦设置，不能更改", "B.一旦设置，即全文生效", "C.如果没有选定文字，则设置无效", "D.如果选定了文字，则设置只对选定文字所在的段落有效"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            {
+                q: "68. 在 WPS 文字中，邮件合并功能支持的数据源不包括",
+                options: ["A.WPS文字数据源", "B.WPS表格", "C.WPS演示文稿", "D.HTML文件"],
+                correct: "C",
+                category: "WPS文字"
+            },
+            {
+                q: "69. 新建目录后，如果想修改目录的格式，最优的方式是",
+                options: ["A.选中目录，打开对应的对话框进行修改", "B.选中目录，直接在功能区选项卡中进行修改", "C.修改目录相关样式的格式", "D.等文档编辑完成并更新目录后，再使用功能区选项卡或相应对话框进行更改"],
+                correct: "C",
+                category: "WPS文字"
+            },
+            {
+                q: "70. 下列关于邮件合并结果输出方式的描述，错误的是",
+                options: ["A.合并到演示文稿", "B.合并到新文档", "C.合并到打印机", "D.合并到电子邮件"],
+                correct: "A",
+                category: "WPS文字"
+            },
+            {
+                q: "71. 在WPS文字中编辑一篇文稿时，纵向选择一块文本区域的最快捷操作方法是",
+                options: ["A.按下Ctrl键不放，拖动鼠标分别选择所需的文本", "B.按下Alt键不放，拖动鼠标选择所需的文本", "C.按下Shift键不放，拖动鼠标选择所需的文本", "D.按Ctrl+Shift+F8组合键，然后拖动鼠标所需的文本"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "72. 在WPS文字中，以下描述正确的是",
+                options: ["A.样式中，默认样式不能被删除", "B.未设置大纲的情况下，不能生成目录", "C.不可同时添加文字水印和图片水印", "D.Web 版式可提供简洁的写作环境"],
+                correct: "A",
+                category: "WPS文字"
+            },
+            {
+                q: "73. 小陈在WPS文字中编辑一篇摘自互联网的文章，他需要将文档每行后面的手动换行符删除，最优的操作方法是",
+                options: ["A.在每行的结尾处，逐个手动删除", "B.通过文字工具功能删除", "C.依次选中所有手动换行符后，按Delete键删除", "D.按Ctrl+*组合键删除"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "74. WPS文字中，为了将一部分文本内容移动到另一个位置，首先要进行的操作是",
+                options: ["A.光标定位", "B.选定内容", "C.复制", "D.粘贴"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "75. 在WPS文字中，插入分页符的快捷键为",
+                options: ["A.Alt+Shift", "B.Ctrl+Enter", "C.Ctrl+Shift", "D.Shift+Enter"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "76. 为了禁止他人编辑文字文档，下列操作错误的是",
+                options: ["A.设置文档权限为仅查看", "B.设置文档为修订状态", "C.设置文档编辑权限密码", "D.设置文档的保护方式为只读"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "77. 下列文件扩展名，不属于WPS文字模板文件的是",
+                options: ["A..DOCX", "B..WPT", "C..DOTX", "D..DOT"],
+                correct: "A",
+                category: "WPS文字"
+            },
+            {
+                q: "78. 小李正在WPS文字中编辑一篇包含12个章节的书稿，他希望每一章都能自动从新的一页开始，最优的操作方法是",
+                options: ["A.在每一章最后插入分页符", "B.在每一章最后连续按回车键Enter，直到下一页面开始处", "C.将每一章标题的段落格式设为'段前分页'", "D.将每一章标题指定为标题样式，并将样式的段落格式修改为'段前分页'"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            {
+                q: "79. 不属于WPS文字视图模式的是",
+                options: ["A.Web版式", "B.母版模式", "C.大纲模式", "D.阅读模式"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "80. 在WPS文字中为所选单元格设置斜线表头，最优的操作方法是",
+                options: ["A.插入线条形状", "B.自定义边框", "C.绘制斜线表头", "D.拆分单元格"],
+                correct: "C",
+                category: "WPS文字"
+            },
+            {
+                q: "81. 小王在WPS文字中编辑一篇摘自互联网的文章，他需要将文档每行后面的手动换行符全部删除，最优的操作方法是",
+                options: ["A.在每行的结尾处，逐个手动删除", "B.长按Ctrl键依次选中所有手动换行符后，再按Delete键删除", "C.通过查找和替换功能删除", "D.通过文字工具删除换行符"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            {
+                q: "82. 在WPS文字的功能区中，不包含的选项卡是",
+                options: ["A.审阅", "B.邮件", "C.章节", "D.引用"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "83. 使用 WPS 文字撰写包含若干章节的长篇论文时，若要使各章内容自动从新的页面开始，最优的操作方法是",
+                options: ["A.在每章结尾处连续按回车键使插入点定位到新的页面", "B.在每章结尾处插入一个分页符", "C.依次将每章标题的段落格式设为'段前分页'", "D.将每章标题指定为标题样式，并将样式的段落格式修改为'段前分页'"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            {
+                q: "84. 在 WPS 文字中，关于尾注说法错误的是",
+                options: ["A.尾注可以插入到文档的结尾处", "B.尾注可以插入到节的结尾处", "C.尾注可以插入到页脚中", "D.尾注可以转换为脚注"],
+                correct: "C",
+                category: "WPS文字"
+            },
+            {
+                q: "85. 对于 WPS 文字，下列关于页眉页脚的描述中正确的是",
+                options: ["A.页眉页脚在各种视图中都可以编辑", "B.编辑页眉页脚时，可以同时编辑正文", "C.可以为文档各节创建不同的页眉页脚", "D.不可以插入时间和日期"],
+                correct: "C",
+                category: "WPS文字"
+            },
+            {
+                q: "86. 在 WPS 文字中，不可以将文档直接输出为",
+                options: ["A.PDF文件", "B.图片", "C.电子邮件正文", "D.扩展名为.PPTX的文件"],
+                correct: "C",
+                category: "WPS文字"
+            },
+            {
+                q: "87. WPS 文字文档中填写问卷时需要插入带勾方框，错误的操作是",
+                options: ["A.插入自定义符号栏中预设的带勾方框", "B.插入对勾并应用带圈字符", "C.只能通过输入法特殊键入", "D.直接单击方框即可打勾"],
+                correct: "C",
+                category: "WPS文字"
+            },
+            {
+                q: "88. WPS新建界面中提供了多种办公组件或应用，下列无需联网即可本地使用的是",
+                options: ["A.流程图/脑图", "B.文字/演示/表格/PDF", "C.图片设计", "D.表单"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "89. 以下功能中，不能实现自动分节的是",
+                options: ["A.插入'封面页'", "B.插入'目录页'", "C.插入'书签'", "D.使用'插入页码'工具"],
+                correct: "C",
+                category: "WPS文字"
+            },
+            {
+                q: "90. WPS文字中，不能实现选择整篇文档的操作是",
+                options: ["A.组合键Ctrl+A", "B.鼠标移至文档左侧选择条内，三击左键", "C.首先单击文档起始处，然后按住Shift键的同时在文档结束处单击", "D.'章节'选项卡中的'全选'按钮"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            {
+                q: "91. 下面关于WPS文字功能描述中，错误的是",
+                options: ["A.'套打隐藏文字'功能，可以在打印时不显示隐藏文本，但将隐藏文本的位置保留下来", "B.'数字转人民币大写'功能，可以轻松的将文档中的阿拉伯数字转换成人民币大写", "C.'在线翻译'功能中的'全文翻译'模式可以对整篇文档进行翻译", "D.'在线翻译'功能仅支持中文和英语、法语2种语言的互译"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            {
+                q: "92. 关于WPS文字中的表格操作，下列叙述中错误的是",
+                options: ["A.对于不规则的复杂表格，可以采用手动绘制方式", "B.支持斜线表头的绘制", "C.可以将表格转换成文本", "D.不支持表格计算功能"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            {
+                q: "93. 如果需要批量制作会议邀请函，可以使用的功能是",
+                options: ["A.文字工具", "B.邮件合并", "C.文档校对", "D.格式刷"],
+                correct: "B",
+                category: "WPS文字"
+            },
+            {
+                q: "94. 下列关于文字文档样式的描述，错误的是",
+                options: ["A.样式可以快速统一格式", "B.用户可按需创建新样式", "C.默认样式不可删除", "D.默认样式不可修改"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            {
+                q: "95. 若文档中某段与前后两段之间要求留有较大间隔，最好的解决方法是",
+                options: ["A.在每行之间用Enter键添加空行", "B.在前后两段之间用Enter键添加空行", "C.用段前分页功能", "D.用段落间距功能增加段间距"],
+                correct: "D",
+                category: "WPS文字"
+            },
+            // 2-2 WPS表格选择题 96-126题
+            {
+                q: "96. WPS 表格中，某单元格公式的计算结果应为一个大于 0 的数，但却显示了错误信息 '####'。为了使结果正常显示，且又不影响该单元格的数据内容，应进行的操作是",
+                options: ["A.加大该单元格所在列的列宽", "B.使用'复制'命令", "C.重新输入公式", "D.加大该单元格所在行的行高"],
+                correct: "A",
+                category: "WPS表格"
+            },
+            {
+                q: "97. 在 WPS 表格中创建分类汇总表前，需完成的步骤是",
+                options: ["A.进行数据有效性检测", "B.对分类字段进行排序", "C.开启自动筛选", "D.套用表格样式"],
+                correct: "B",
+                category: "WPS表格"
+            },
+            {
+                q: "98. 使用公式计算年龄时，最适合的函数是",
+                options: ["A.DATEVALUE", "B.DATE", "C.DATEDIF", "D.YEARFRAC"],
+                correct: "C",
+                category: "WPS表格"
+            },
+            {
+                q: "99. WPS 表格中包含以下出生日期数据，其中序列值最大的是",
+                options: ["A.1990/1/1", "B.1999/10/10", "C.2020/1/1", "D.2023/9/10"],
+                correct: "D",
+                category: "WPS表格"
+            },
+            {
+                q: "100. WPS 表格中限制录入重复数据，最快捷的功能是",
+                options: ["A.数据有效性", "B.拒绝录入重复项", "C.条件格式", "D.高亮显示重复项"],
+                correct: "B",
+                category: "WPS表格"
+            },
+            {
+                q: "101. 开启保护工作簿后，无法进行的操作是",
+                options: ["A.重命名工作簿", "B.编辑单元格", "C.保护工作表", "D.删除工作表"],
+                correct: "D",
+                category: "WPS表格"
+            },
+            {
+                q: "102. 在 WPS 表格 A1 单元格里存放了 18 位二代身份证号码，其中第7~10位表示出生年份。在 A2 单元格中利用公式计算该人的年龄，最优的操作方法是",
+                options: ["A.=YEAR(TODAY())-MID(A1,6,8)", "B.=YEAR(TODAY())-MID(A1,6,4)", "C.=YEAR(TODAY())-MID(A1,7,8)", "D.=YEAR(TODAY())-MID(A1,7,4)"],
+                correct: "D",
+                category: "WPS表格"
+            },
+            {
+                q: "103. 为了在 WPS 表格中方便且准确地阅读数据，以下操作中错误的是",
+                options: ["A.适当地冻结行列标题", "B.为数据区域添加表格样式", "C.在'视图'选项卡中打开'阅读模式'", "D.在'视图'选项卡中打开'大纲模式'"],
+                correct: "D",
+                category: "WPS表格"
+            },
+            {
+                q: "104. WPS 表格中创建单元格下拉列表，最快捷的方法是",
+                options: ["A.通过插入下拉列表创建", "B.通过数据有效性创建", "C.通过条件格式创建", "D.通过数据对比创建"],
+                correct: "A",
+                category: "WPS表格"
+            },
+            {
+                q: "105. 以下错误的WPS表格公式形式是",
+                options: ["A.=SUM(B3:E3)*$F$3", "B.=SUM(B3:E3)*$F", "C.=SUM(B3:E3)*$F", "D.=SUM(B3:E3)*$F$3"],
+                correct: "B",
+                category: "WPS表格"
+            },
+            {
+                q: "106. 高一各班的成绩分别保存在独立的工作簿中，老师需要将这些数据合并到一个工作簿中统一管理，最优的操作方法是",
+                options: ["A.使用复制、粘贴命令", "B.使用移动或复制工作表功能", "C.使用合并表格功能", "D.使用插入对象功能"],
+                correct: "C",
+                category: "WPS表格"
+            },
+            {
+                q: "107. 在WPS表格中，若要在一个单元格输入两行数据，最优的操作方法是",
+                options: ["A.将单元格设置为'自动换行'，并适当调整列宽", "B.输入第一行数据后，直接按Enter键换行", "C.输入第一行数据后，按Shift+Enter组合键换行", "D.输入第一行数据后，按Alt+Enter组合键换行"],
+                correct: "D",
+                category: "WPS表格"
+            },
+            {
+                q: "108. 在WPS表格中，需要展示公司各部门的销售额占比情况，比较适合的图表是",
+                options: ["A.柱形图", "B.条形图", "C.饼图", "D.雷达图"],
+                correct: "C",
+                category: "WPS表格"
+            },
+            {
+                q: "109. 在WPS表格中，公司的'报价单'工作表使用公式引用了商业数据，发送给客户时需要仅呈现计算结果而不保留公式细节，错误的做法是",
+                options: ["A.通过工作表标签右键菜单的'移动或复制工作表'命令，将'报价单'工作表复制到一个新的文件中", "B.将'报价单'工作表输出为PDF格式文件", "C.复制原文件中的计算结果，以'粘贴为数值'的方式，把结果粘贴到空白报价单中", "D.将'报价单'工作表输出为图片"],
+                correct: "A",
+                category: "WPS表格"
+            },
+            {
+                q: "110. WPS表格的工作表C列保存了11位手机号码信息，为保护个人隐私，需将手机号码的后4位均用*表示。以C3单元格为例，可以实现的公式是",
+                options: ["A.=MID(C3,7,4,'****')", "B.=MID(C3,8,4,'****')", "C.=REPLACE(C3,7,4,'****')", "D.=REPLACE(C3,8,4,'****')"],
+                correct: "D",
+                category: "WPS表格"
+            },
+            {
+                q: "111. WPS表格中，如果工作表的某单元格中有公式'销售情况!A5'，则其中的'销售情况'是指",
+                options: ["A.工作薄名称", "B.工作表名称", "C.单元格区域名称", "D.单元格名称"],
+                correct: "B",
+                category: "WPS表格"
+            },
+            {
+                q: "112. WPS表格中，不属于图表基本组成元素的是",
+                options: ["A.绘图区", "B.图例", "C.图表标题", "D.流程图"],
+                correct: "D",
+                category: "WPS表格"
+            },
+            {
+                q: "113. 下列不属于WPS表格视图的是",
+                options: ["A.全屏显示视图", "B.阅读模式视图", "C.大纲视图", "D.分页预览视图"],
+                correct: "C",
+                category: "WPS表格"
+            },
+            {
+                q: "114. WPS表格中提取18位身份证号码中的8位出生日期数字，错误的操作是",
+                options: ["A.使用分列功能", "B.使用拆分表格功能", "C.使用公式功能", "D.使用智能填充功能"],
+                correct: "B",
+                category: "WPS表格"
+            },
+            {
+                q: "115. 在WPS表格中输入以下数据，不会被默认识别为文本型数字的是",
+                options: ["A.0001234", "B.202112241040", "C.12345678900", "D.000123"],
+                correct: "C",
+                category: "WPS表格"
+            },
+            {
+                q: "116. WPS表格提供了模拟分析工具，下面属于逆向模拟分析工具的是",
+                options: ["A.规划求解", "B.模拟运算表", "C.分类汇总", "D.合并计算"],
+                correct: "A",
+                category: "WPS表格"
+            },
+            {
+                q: "117. 在WPS工作表单元格中输入公式时，F$2的单元格引用方式称为",
+                options: ["A.交叉地址引用", "B.混合地址引用", "C.相对地址引用", "D.绝对地址引用"],
+                correct: "B",
+                category: "WPS表格"
+            },
+            {
+                q: "118. 在WPS表格中，A1单元格中有公式 =SUM(B$2:C$3)，将其复制到D4单元格，则D4中的公式为",
+                options: ["A.=SUM(E$2:F$3)", "B.=SUM(B$5:C$6)", "C.=SUM(E$5:F$6)", "D.=SUM(B$2:C$3)"],
+                correct: "A",
+                category: "WPS表格"
+            },
+            {
+                q: "119. WPS表格中，实现'自动重算'的功能键是",
+                options: ["A.F9", "B.F8", "C.F4", "D.F2"],
+                correct: "A",
+                category: "WPS表格"
+            },
+            {
+                q: "120. 对于WPS表格，下列叙述错误的是",
+                options: ["A.'合并计算'的数据源区域可以来自同一工作表中的不同数据区域", "B.'合并计算'的数据源区域可以来自不同工作簿中的数据区域", "C.'分列'时，支持'按分隔符号'分列的方式", "D.'分列'时，支持'按随机宽度'分列的方式"],
+                correct: "D",
+                category: "WPS表格"
+            },
+            {
+                q: "121. WPS表格中的筛选功能，不支持的是",
+                options: ["A.按内容筛选", "B.按颜色筛选", "C.按字体筛选", "D.按日期筛选"],
+                correct: "C",
+                category: "WPS表格"
+            },
+            {
+                q: "122. 在表格A1单元格中输入'周一'，向下拖动该单元格的填充柄，A2单元格将默认显示",
+                options: ["A.周一", "B.周二", "C.周三", "D.周四"],
+                correct: "A",
+                category: "WPS表格"
+            },
+            {
+                q: "123. 在表格中，智能填充的快捷键为",
+                options: ["A.Ctrl+E", "B.Ctrl+A", "C.Ctrl+C", "D.Ctrl+W"],
+                correct: "A",
+                category: "WPS表格"
+            },
+            {
+                q: "124. 下列关于WPS表格图表的描述，错误的是",
+                options: ["A.坐标轴按方向分为横坐标轴和纵坐标轴", "B.坐标轴按维度分为主坐标轴和次坐标轴", "C.图例用于识别和区分类别", "D.图例用于识别和区分系列"],
+                correct: "C",
+                category: "WPS表格"
+            },
+            {
+                q: "125. 在WPS表格中，将包含公式'=A$2+D3'的B1单元格复制到C5单元格，公式将变为",
+                options: ["A.=$B$6+D3", "B.=$A$2+E7", "C.=$B$6+E7", "D.=$A$6+E3"],
+                correct: "B",
+                category: "WPS表格"
+            },
+            {
+                q: "126. 在WPS表格的B3和B4中分别输入2和5，然后选定区域B3:B4，向下拖动该区域的填充柄至B7单元格，则区域B5:B7中得到的数据为",
+                options: ["A.6,7,8", "B.7,12,9", "C.5,5,5", "D.8,11,14"],
+                correct: "D",
+                category: "WPS表格"
+            },
+            // 2-3 WPS演示选择题 127-141题
+            {
+                q: "127. WPS 演示中，如果需要对某页幻灯片中的文本框进行编辑修改，则需要进入",
+                options: ["A.幻灯片浏览视图", "B.普通视图", "C.阅读视图", "D.放映视图"],
+                correct: "B",
+                category: "WPS演示"
+            },
+            {
+                q: "128. 为了便于用户组织幻灯片页数较多的演示文稿，以进行演示文稿的导航和模块划分，WPS 演示提供了",
+                options: ["A.智能图形", "B.幻灯片母版", "C.节功能", "D.内置版式"],
+                correct: "C",
+                category: "WPS演示"
+            },
+            {
+                q: "129. 如果需要在一个演示文稿的每页幻灯片左下角相同位置插入学校的校徽图片，最优的操作方法是",
+                options: ["A.打开幻灯片母版视图，将校徽图片插入在母版中", "B.打开幻灯片普通视图，将校徽图片插入在幻灯片中", "C.打开幻灯片放映视图，将校徽图片插入在幻灯片中", "D.打开幻灯片浏览视图，将校徽图片插入在幻灯片中"],
+                correct: "A",
+                category: "WPS演示"
+            },
+            {
+                q: "130. 在 WPS 演示中，需要将所有幻灯片中设置为'宋体'的文字全部修改为'微软雅黑'，最优的操作方式是",
+                options: ["A.在幻灯片母版中通过'字体'对话框，将标题和正文占位符中的字体修改为'微软雅黑'", "B.将'主题字体'设置为'微软雅黑'", "C.通过'替换字体'功能，将'宋体'批量替换为'微软雅黑'", "D.在幻灯片中逐个找到设置为'宋体'的文本，并通过'字体'对话框将字体修改为'微软雅黑'"],
+                correct: "C",
+                category: "WPS演示"
+            },
+            {
+                q: "131. 在演示文稿中绘制正圆图形，操作正确的是",
+                options: ["A.插入形状，选择正圆，按住Ctrl键拖放鼠标进行绘制", "B.插入形状，选择椭圆，按住Ctrl键拖放鼠标进行绘制", "C.插入形状，选择正圆，按住Shift键拖放鼠标进行绘制", "D.插入形状，选择椭圆，按住Shift键拖放鼠标进行绘制"],
+                correct: "D",
+                category: "WPS演示"
+            },
+            {
+                q: "132. 在WPS演示中，幻灯片浏览视图主要用于",
+                options: ["A.对所有幻灯片进行整理编排或次序调整", "B.对幻灯片的内容进行编辑修改及格式调整", "C.对幻灯片的内容进行动画设计", "D.观看幻灯片的播放效果"],
+                correct: "A",
+                category: "WPS演示"
+            },
+            {
+                q: "133. 在WPS演示中，下列不属于辅助对齐的工具是",
+                options: ["A.参考线", "B.智能图形", "C.网格线", "D.标尺"],
+                correct: "B",
+                category: "WPS演示"
+            },
+            {
+                q: "134. 在WPS演示中，如果想在多个对象中快速选中被遮挡的对象，最恰当的操作是",
+                options: ["A.复制一张幻灯片，在新的幻灯片中将遮挡目标对象的元素删除，再选中目标对象", "B.打开选择窗格，根据目标对象名称和类型选择对象", "C.将遮挡目标对象的元素移开，直到选中目标对象", "D.在制作时，适当地将一些对象进行组合并移开"],
+                correct: "B",
+                category: "WPS演示"
+            },
+            {
+                q: "135. 在 WPS 演示中，旋转图片的最快捷方法是",
+                options: ["A.拖动图片四个角的任一控制点", "B.设置图片格式", "C.选中图片后，拖动其旋转控制柄", "D.设置图片效果"],
+                correct: "C",
+                category: "WPS演示"
+            },
+            {
+                q: "136. 在 WPS 演示中，不支持插入的对象是",
+                options: ["A.图片", "B.视频", "C.音频", "D.书签"],
+                correct: "D",
+                category: "WPS演示"
+            },
+            {
+                q: "137. WPS 演示文稿中为全部幻灯片页批量添加校徽图片，最合适的操作是",
+                options: ["A.编辑母版", "B.粘贴图片", "C.分页插图", "D.插入图片"],
+                correct: "A",
+                category: "WPS演示"
+            },
+            {
+                q: "138. 如果需要在一个演示文稿的每页幻灯片左下角相同位置插入公司的 LOGO 图片，最好的操作方法是",
+                options: ["A.打开幻灯片放映视图，将图片插入在幻灯片中", "B.打开幻灯片普通视图，将图片插入在幻灯片中", "C.打开幻灯片母版视图，将图片插入在母版中", "D.打开幻灯片浏览视图，将图片插入在幻灯片中"],
+                correct: "C",
+                category: "WPS演示"
+            },
+            {
+                q: "139. 在 WPS 演示文稿中，设置超链接的目标对象可以是同一演示文稿中的",
+                options: ["A.某张幻灯片", "B.某张幻灯片中的文本", "C.某张幻灯片中的动画", "D.某张幻灯片中的图片"],
+                correct: "A",
+                category: "WPS演示"
+            },
+            {
+                q: "140. 下列不属于WPS演示文稿格式的扩展名是",
+                options: ["A..DPS", "B..PPT", "C..PPTX", "D..MPEG"],
+                correct: "D",
+                category: "WPS演示"
+            },
+            {
+                q: "141. 下列关于幻灯片母版的描述，错误的是",
+                options: ["A.幻灯片母版可以为整个演示文稿批量设置背景", "B.每个演示文稿至少包含1个幻灯片母版", "C.每个演示文稿只能包含1个幻灯片母版", "D.每个演示文稿可以包含多个幻灯片母版"],
+                correct: "C",
+                category: "WPS演示"
+            },
+            // 3-1 程序设计基础 142-156题
+            {
+                q: "142. 程序流程图中带有箭头的线段表示的是",
+                options: ["A.图元关系", "B.数据流", "C.控制流", "D.调用关系"],
+                correct: "C",
+                category: "程序设计基础"
+            },
+            {
+                q: "143. 结构化程序设计的基本原则不包括",
+                options: ["A.多态性", "B.自顶向下", "C.模块化", "D.逐步求精"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            {
+                q: "144. 下列选项中不属于结构化程序设计原则的是",
+                options: ["A.可封装", "B.自顶向下", "C.模块化", "D.逐步求精"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            {
+                q: "145. 程序调试的任务是",
+                options: ["A.设计测试用例", "B.验证程序的正确性", "C.发现程序中的错误", "D.诊断和改正程序中的错误"],
+                correct: "D",
+                category: "程序设计基础"
+            },
+            {
+                q: "146. 结构化程序所要求的基本结构不包括",
+                options: ["A.顺序结构", "B.GOTO跳转", "C.选择（分支）结构", "D.重复（循环）结构"],
+                correct: "B",
+                category: "程序设计基础"
+            },
+            {
+                q: "147. 下面对对象概念描述正确的是",
+                options: ["A.对象间的通信靠消息传递", "B.对象是名字和方法的封装体", "C.任何对象必须有继承性", "D.对象的多态性是指一个对象有多个操作"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            {
+                q: "148. 结构化程序设计强调",
+                options: ["A.程序的易读性", "B.程序的效率", "C.程序的规模", "D.程序的可复用性"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            {
+                q: "149. 某系统结构图宽度是",
+                options: ["A.n", "B.3", "C.2", "D.1"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            {
+                q: "150. 将程序设计语言的整数设为整数类1，则下面属于类1实例的是",
+                options: ["A.-103", "B.10E3", "C.10.3", "D.'0103'"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            {
+                q: "151. 对象实现了数据和操作（方法）的结合，其实现的机制是",
+                options: ["A.封装", "B.继承", "C.隐蔽", "D.抽象"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            {
+                q: "152. 结构化程序设计中，下面对goto语句使用描述正确的是",
+                options: ["A.禁止使用goto语句", "B.使用goto语句程序效率高", "C.应避免滥用goto语句", "D.以上说法均错误"],
+                correct: "C",
+                category: "程序设计基础"
+            },
+            {
+                q: "153. 下面是面向对象主要特征之一的是",
+                options: ["A.对象唯一性", "B.数据和操作（方法）无关", "C.对象是类的抽象", "D.多态性体现复用"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            {
+                q: "154. 面向对象方法中，实现对象的数据和操作结合于统一体中的是",
+                options: ["A.结合", "B.封装", "C.隐藏", "D.抽象"],
+                correct: "B",
+                category: "程序设计基础"
+            },
+            {
+                q: "155. 某系统总体结构图的宽度是",
+                options: ["A.5", "B.4", "C.3", "D.2"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            {
+                q: "156. 下面对'对象'概念描述正确的是",
+                options: ["A.操作是对象的动态属性", "B.属性就是对象", "C.任何对象都必须有继承性", "D.对象是对象名和方法的封装体"],
+                correct: "A",
+                category: "程序设计基础"
+            },
+            // 3-2 计算机系统 157-194题
+            {
+                q: "157. 计算机完成一条指令所花费的时间称为一个",
+                options: ["A.存取周期", "B.执行速度", "C.执行时序", "D.指令周期"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "158. 顺序程序不具有",
+                options: ["A.封闭性", "B.顺序性", "C.可再现性", "D.并发性"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "159. 计算机工作的本质是",
+                options: ["A.进行数的运算", "B.执行程序的过程", "C.存取数据", "D.取指令、分析指令和执行指令"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "160. 操作系统在控制和管理进程过程中，进程存在的唯一标志是数据结构",
+                options: ["A.FIFO", "B.FCB", "C.PCB", "D.FDT"],
+                correct: "C",
+                category: "计算机系统"
+            },
+            {
+                q: "161. 在计算机中，运算器的基本功能是",
+                options: ["A.存储各种控制信息", "B.控制机器各个部件协调一致地工作", "C.保持各种控制状态", "D.进行算术和逻辑运算"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "162. I/O方式中使计算机系统并行工作程度最高的是",
+                options: ["A.DMA", "B.通道", "C.程序查询", "D.程序中断"],
+                correct: "B",
+                category: "计算机系统"
+            },
+            {
+                q: "163. 当一个进程在运行过程中释放了系统资源后要调用",
+                options: ["A.阻塞进程原语", "B.创建进程原语", "C.撤销进程原语", "D.唤醒进程原语"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "164. 下列叙述中正确的是",
+                options: ["A.机器数反码的最后（即最右边）一位上加1即是补码", "B.机器数原码、反码、补码均相同", "C.机器数原码除符号位外各位取反即是反码", "D.机器数补码的符号位取反，数值位不变即是偏移码"],
+                correct: "C",
+                category: "计算机系统"
+            },
+            {
+                q: "165. 下列关于冯·诺依曼结构计算机硬件组成方式描述正确的是",
+                options: ["A.由运算器、存储器、控制器、输入设备和输出设备组成", "B.由运算器、存储器和控制器组成", "C.由运算器和控制器组成", "D.由运算器、寄存器和控制器组成"],
+                correct: "A",
+                category: "计算机系统"
+            },
+            {
+                q: "166. 当一进程在运行状态下结束时要调用",
+                options: ["A.创建进程原语", "B.唤醒进程原语", "C.阻塞进程原语", "D.撤销进程原语"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "167. 系统在创建一个进程时需要调用",
+                options: ["A.唤醒进程原语", "B.撤销进程原语", "C.阻塞进程原语", "D.创建进程原语"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "168. 下列叙述中错误的是",
+                options: ["A.虚拟存储器使存储系统既具有相当于外存的容量又有接近于主存的访问速度", "B.实际物理存储空间可以小于虚拟地址空间", "C.虚拟存储器的空间大小取决于计算机的访存能力", "D.虚拟存储器的空间大小就是实际外存的大小"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "169. 下列叙述中正确的是",
+                options: ["A.进程调度也负责对外存进行分配", "B.进程调度也负责对内存进行分配", "C.进程调度仅负责对CPU进行分配", "D.进程调度负责对计算机系统中的所有系统资源进行分配"],
+                correct: "C",
+                category: "计算机系统"
+            },
+            {
+                q: "170. 在计算机内部表示指令和数据应采用",
+                options: ["A.二进制", "B.二进制与八进制", "C.ASCII 码", "D.二进制、八进制、与十六进制"],
+                correct: "A",
+                category: "计算机系统"
+            },
+            {
+                q: "171. 过程控制系统属于",
+                options: ["A.多道程序系统", "B.实时系统", "C.分时系统", "D.批处理系统"],
+                correct: "B",
+                category: "计算机系统"
+            },
+            {
+                q: "172. 采用时间片轮转算法调度的目的是使得",
+                options: ["A.多个进程都能得到系统的及时响应", "B.先来先服务", "C.优先级较高的进程得到及时调度", "D.需CPU最短的进程先执行"],
+                correct: "A",
+                category: "计算机系统"
+            },
+            {
+                q: "173. 下列存储管理中要采用静态重定位技术的是",
+                options: ["A.请求分段式存储管理", "B.可变分区存储管理", "C.请求分页式存储管理", "D.请求段页式存储管理"],
+                correct: "B",
+                category: "计算机系统"
+            },
+            {
+                q: "174. 指令中的地址码部分给出了存放操作数所在地址的寻址方式是",
+                options: ["A.间接寻址", "B.立即寻址", "C.直接寻址", "D.隐含寻址"],
+                correct: "A",
+                category: "计算机系统"
+            },
+            {
+                q: "175. 允许多个联机用户同时使用一台计算机系统进行计算的操作系统属于",
+                options: ["A.分布式操作系统", "B.实时操作系统", "C.批处理操作系统", "D.分时操作系统"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "176. 在执行指令过程中，CPU不经过总线能直接访问的是",
+                options: ["A.寄存器和内存", "B.输入/输出设备", "C.寄存器", "D.寄存器、内存和外存"],
+                correct: "C",
+                category: "计算机系统"
+            },
+            {
+                q: "177. 一台计算机有30个终端用户同时使用C语言系统，则该计算机使用的操作系统是",
+                options: ["A.分布式操作系统", "B.嵌入式操作系统", "C.实时操作系统", "D.分时操作系统"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "178. 不属于操作系统基本功能的是",
+                options: ["A.存储管理", "B.进程管理", "C.设备管理", "D.数据库管理"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "179. 常用的连续存储管理技术有固定分区存储管理和",
+                options: ["A.分页式存储管理", "B.可变分区存储管理", "C.段页式存储管理", "D.分段式存储管理"],
+                correct: "B",
+                category: "计算机系统"
+            },
+            {
+                q: "180. 下列叙述中正确的是",
+                options: ["A.计算机系统由硬件系统和软件系统组成", "B.计算机的功能只取决于计算机的硬件", "C.计算机内部也可以用十进制来表示指令和数据", "D.计算机系统由运算器、存储器、控制器、输入设备和输出设备五大基本部件组成"],
+                correct: "A",
+                category: "计算机系统"
+            },
+            {
+                q: "181. I/O方式中的程序查询方式是指",
+                options: ["A.用程序检查系统中I/O设备的好坏", "B.当CPU需要执行I/O操作时，程序将主动查询I/O设备是否准备好", "C.用程序启动I/O设备", "D.在程序执行前系统首先检查该程序运行中所需要的I/O设备是否准备好"],
+                correct: "B",
+                category: "计算机系统"
+            },
+            {
+                q: "182. 关于冯·诺依曼计算机结构描述正确的是",
+                options: ["A.存储程序控制的计算机结构", "B.数据驱动的数据流计算机结构", "C.需求驱动的归约计算机结构", "D.模式匹配驱动的智能计算机结构"],
+                correct: "A",
+                category: "计算机系统"
+            },
+            {
+                q: "183. I/O方式中的程序中断方式是指",
+                options: ["A.当出现异常情况时，计算机将停机", "B.当出现异常情况时，CPU暂时停止当前程序的运行，转向执行相应的服务程序", "C.当出现异常情况时，计算机将启动I/O设备", "D.当出现异常情况时，CPU将终止当前程序的运行"],
+                correct: "B",
+                category: "计算机系统"
+            },
+            {
+                q: "184. 下列存储器中访问速度最快的是",
+                options: ["A.磁带", "B.缓存（Cache）", "C.磁盘", "D.主存"],
+                correct: "B",
+                category: "计算机系统"
+            },
+            {
+                q: "185. 下列叙述中正确的是",
+                options: ["A.进程一旦进入运行状态，就会一直运行下去直到终止", "B.处于阻塞状态的进程，当阻塞原因解除后即进入运行状态", "C.进程一旦创建，即进入就绪状态", "D.进程在运行状态下，如果时间片用完，即进入阻塞状态"],
+                correct: "C",
+                category: "计算机系统"
+            },
+            {
+                q: "186. 下列叙述中正确的是",
+                options: ["A.虚拟存储器是对主存的扩展", "B.虚拟存储器是对外存的扩展", "C.虚拟存储器属于外存储器", "D.虚拟存储器空间大小取决于CPU的运算速度"],
+                correct: "A",
+                category: "计算机系统"
+            },
+            {
+                q: "187. 下面关于多道程序环境下特点描述正确的是",
+                options: ["A.各进程之间不存在相互制约关系", "B.各进程被创建的顺序与各进程终止的顺序是一致的", "C.进程调度负责所有系统资源的分配", "D.程序和计算机执行程序的活动不再一一对应"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "188. 下面叙述中正确的是",
+                options: ["A.CPU不能直接访问寄存器，必须通过总线来访问寄存器", "B.CPU不能直接访问计算机内存", "C.CPU可以通过总线访问计算机内存和各种输入输出设备", "D.CPU不仅能直接访问计算机内存，也能直接访问计算机外存"],
+                correct: "C",
+                category: "计算机系统"
+            },
+            {
+                q: "189. 下列叙述中错误的是",
+                options: ["A.被阻塞的进程在其被阻塞的原因获得解除后即进入就绪状态", "B.当处于运行状态的进程申请新资源而又不能立即被满足时即进入就绪状态", "C.进程一旦创建完成，就进入就绪状态", "D.当处于运行状态的进程申请新资源而又不能立即被满足时即进入阻塞状态"],
+                correct: "B",
+                category: "计算机系统"
+            },
+            {
+                q: "190. 完整的计算机系统包括",
+                options: ["A.硬件系统和软件系统", "B.主机与外设", "C.输入/输出装备", "D.内存与外存"],
+                correct: "A",
+                category: "计算机系统"
+            },
+            {
+                q: "191. 下列叙述中错误的是",
+                options: ["A.一个正在运行的进程，当运行时间片用完后将进入就绪状态", "B.进程一旦创建完成，就进入运行状态", "C.只有运行状态下的进程可以进入终止状态", "D.只有就绪状态下的进程可以进入运行状态"],
+                correct: "B",
+                category: "计算机系统"
+            },
+            {
+                q: "192. 下列叙述中正确的是",
+                options: ["A.处于就绪状态的进程只能有一个", "B.处于运行状态的进程当运行时间片用完后将转换为阻塞状态", "C.进程创建完成后即进入运行状态", "D.进程控制块PCB是进程存在的唯一标志"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            {
+                q: "193. 操作数的地址隐含在指令的操作码或者某个寄存器中的寻址方式是",
+                options: ["A.间接寻址", "B.直接寻址", "C.隐含寻址", "D.寄存器寻址"],
+                correct: "C",
+                category: "计算机系统"
+            },
+            {
+                q: "194. 采用虚拟存储管理技术的主要优点是",
+                options: ["A.有效解决了碎片问题，能更有效利用内存空间", "B.有效地提高内存的利用率", "C.提高了运行速度", "D.可为用户提供比物理内存大得多的逻辑地址空间"],
+                correct: "D",
+                category: "计算机系统"
+            },
+            // 3-3 软件工程基础 195-209题
+            {
+                q: "195. 数据流图中带有箭头的线段表示的是",
+                options: ["A.控制流", "B.事件驱动", "C.模块调用", "D.数据流"],
+                correct: "D",
+                category: "软件工程基础"
+            },
+            {
+                q: "196. 在软件开发中，需求分析阶段可以使用的工具是",
+                options: ["A.N-S图", "B.DFD图", "C.PAD图", "D.程序流程图"],
+                correct: "B",
+                category: "软件工程基础"
+            },
+            {
+                q: "197. 在面向对象方法中，不属于'对象'基本特点的是",
+                options: ["A.一致性", "B.分类性", "C.多态性", "D.标识唯一性"],
+                correct: "A",
+                category: "软件工程基础"
+            },
+            {
+                q: "198. 软件按功能可以分为：应用软件、系统软件和支撑软件。下面属于应用软件的是",
+                options: ["A.编译程序", "B.操作系统", "C.教务管理系统", "D.汇编程序"],
+                correct: "C",
+                category: "软件工程基础"
+            },
+            {
+                q: "199. 下面叙述中错误的是",
+                options: ["A.软件测试的目的是发现错误并改正错误", "B.对被调试的程序进行'错误定位'是程序调试的必要步骤", "C.程序调试通常也称为Debug", "D.软件测试应严格执行测试计划，排除测试的随意性"],
+                correct: "A",
+                category: "软件工程基础"
+            },
+            {
+                q: "200. 耦合性和内聚性是对模块独立性度量的两个标准。下列叙述中正确的是",
+                options: ["A.提高耦合性降低内聚性有利于提高模块的独立性", "B.降低耦合性提高内聚性有利于提高模块的独立性", "C.耦合性是指一个模块内部各个元素间彼此结合的紧密程度", "D.内聚性是指模块间互相连接的紧密程度"],
+                correct: "B",
+                category: "软件工程基础"
+            },
+            {
+                q: "201. 某系统结构图的最大扇入数是",
+                options: ["A.n", "B.3", "C.2", "D.1"],
+                correct: "A",
+                category: "软件工程基础"
+            },
+            {
+                q: "202. 在软件开发中，需求分析阶段产生的主要文档是",
+                options: ["A.可行性分析报告", "B.软件需求规格说明书", "C.概要设计说明书", "D.集成测试计划"],
+                correct: "B",
+                category: "软件工程基础"
+            },
+            {
+                q: "203. 软件设计中划分模块的一个准则是",
+                options: ["A.低内聚低耦合", "B.高内聚低耦合", "C.低内聚高耦合", "D.高内聚高耦合"],
+                correct: "B",
+                category: "软件工程基础"
+            },
+            {
+                q: "204. 软件测试的目的是",
+                options: ["A.评估软件可靠性", "B.发现并改正程序中的错误", "C.改正程序中的错误", "D.发现程序中的错误"],
+                correct: "D",
+                category: "软件工程基础"
+            },
+            {
+                q: "205. 软件生命周期是指",
+                options: ["A.软件产品从提出、实现、使用维护到停止使用退役的过程", "B.软件从需求分析、设计、实现到测试完成的过程", "C.软件的开发过程", "D.软件的运行维护过程"],
+                correct: "A",
+                category: "软件工程基础"
+            },
+            {
+                q: "206. 软件生命周期中的活动不包括",
+                options: ["A.市场调研", "B.需求分析", "C.软件测试", "D.软件维护"],
+                correct: "A",
+                category: "软件工程基础"
+            },
+            {
+                q: "207. 某系统总体结构图的深度是",
+                options: ["A.7", "B.6", "C.3", "D.2"],
+                correct: "C",
+                category: "软件工程基础"
+            },
+            {
+                q: "208. 下面描述中，不属于软件危机表现的是",
+                options: ["A.软件过程不规范", "B.软件开发生产率低", "C.软件质量难以控制", "D.软件成本不断提高"],
+                correct: "A",
+                category: "软件工程基础"
+            },
+            {
+                q: "209. 下面不属于需求分析阶段任务的是",
+                options: ["A.确定软件系统的功能需求", "B.确定软件系统的性能需求", "C.需求规格说明书评审", "D.制定软件集成测试计划"],
+                correct: "D",
+                category: "软件工程基础"
+            },
+            // 3-4 数据结构与算法 210-254题
+            {
+                q: "210. 下列叙述中正确的是",
+                options: ["A.循环队列有队头和队尾两个指针，因此，循环队列是非线性结构", "B.在循环队列中，只需要队头指针就能反映队列中元素的动态变化情况", "C.在循环队列中，只需要队尾指针就能反映队列中元素的动态变化情况", "D.循环队列中元素的个数是由队头指针和队尾指针共同决定"],
+                correct: "D",
+                category: "数据结构与算法"
+            },
+            {
+                q: "211. 在长度为n的有序线性表中进行二分查找，最坏情况下需要比较的次数是",
+                options: ["A.O(n)", "B.O(n^2)", "C.O(log2n)", "D.O(nlog2n)"],
+                correct: "C",
+                category: "数据结构与算法"
+            },
+            {
+                q: "212. 支持子程序调用的数据结构是",
+                options: ["A.栈", "B.树", "C.队列", "D.二叉树"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "213. 某二叉树有5个度为2的结点，则该二叉树中的叶子结点数是",
+                options: ["A.10", "B.8", "C.6", "D.4"],
+                correct: "C",
+                category: "数据结构与算法"
+            },
+            {
+                q: "214. 下列排序方法中，最坏情况下比较次数最少的是",
+                options: ["A.冒泡排序", "B.简单选择排序", "C.直接插入排序", "D.堆排序"],
+                correct: "D",
+                category: "数据结构与算法"
+            },
+            {
+                q: "215. 算法的有穷性是指",
+                options: ["A.算法程序的运行时间是有限的", "B.算法程序所处理的数据量是有限的", "C.算法程序的长度是有限的", "D.算法只能被有限的用户使用"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "216. 对长度为n的线性表排序，在最坏情况下，比较次数不是n(n-1)/2的排序方法是",
+                options: ["A.快速排序", "B.冒泡排序", "C.直接插入排序", "D.堆排序"],
+                correct: "D",
+                category: "数据结构与算法"
+            },
+            {
+                q: "217. 下列关于栈的叙述正确的是",
+                options: ["A.栈按'先进先出'组织数据", "B.栈按'先进后出'组织数据", "C.只能在栈底插入数据", "D.不能删除数据"],
+                correct: "B",
+                category: "数据结构与算法"
+            },
+            {
+                q: "218. 下列数据结构中，属于非线性结构的是",
+                options: ["A.循环队列", "B.带链队列", "C.二叉树", "D.带链栈"],
+                correct: "C",
+                category: "数据结构与算法"
+            },
+            {
+                q: "219. 下列数据结构中，能够按照'先进后出'原则存取数据的是",
+                options: ["A.循环队列", "B.栈", "C.队列", "D.二叉树"],
+                correct: "B",
+                category: "数据结构与算法"
+            },
+            {
+                q: "220. 对于循环队列，下列叙述中正确的是",
+                options: ["A.队头指针是固定不变的", "B.队头指针一定大于队尾指针", "C.队头指针一定小于队尾指针", "D.队头指针可以大于队尾指针，也可以小于队尾指针"],
+                correct: "D",
+                category: "数据结构与算法"
+            },
+            {
+                q: "221. 下列叙述中正确的是",
+                options: ["A.栈是一种先进先出的线性表", "B.队列是一种后进先出的线性表", "C.栈与队列都是非线性结构", "D.以上三种说法都不对"],
+                correct: "D",
+                category: "数据结构与算法"
+            },
+            {
+                q: "222. 下列关于算法叙述正确的是",
+                options: ["A.算法就是程序", "B.设计算法时只需要考虑数据结构的设计", "C.设计算法时只需要考虑结果的可靠性", "D.以上三种说法都不对"],
+                correct: "D",
+                category: "数据结构与算法"
+            },
+            {
+                q: "223. 下列关于二叉树的叙述中，正确的是",
+                options: ["A.叶子结点总是比度为2的结点少一个", "B.叶子结点总是比度为2的结点多一个", "C.叶子结点数是度为2的结点数的两倍", "D.度为2的结点数是度为1的结点数的两倍"],
+                correct: "B",
+                category: "数据结构与算法"
+            },
+            {
+                q: "224. 下列叙述中正确的是",
+                options: ["A.循环队列是队列的一种链式存储结构", "B.循环队列是队列的一种顺序存储结构", "C.循环队列是非线性结构", "D.循环队列是一种逻辑结构"],
+                correct: "B",
+                category: "数据结构与算法"
+            },
+            {
+                q: "225. 一棵二叉树共有25个结点，其中5个是叶子结点，则度为1的结点数为",
+                options: ["A.16", "B.10", "C.6", "D.4"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "226. 下列关于栈叙述正确的是",
+                options: ["A.栈顶元素最先能被删除", "B.栈顶元素最后才能被删除", "C.栈底元素永远不能被删除", "D.栈底元素最先被删除"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "227. 下列叙述中正确的是",
+                options: ["A.在栈中，栈中元素随栈底指针与栈顶指针的变化而动态变化", "B.在栈中，栈顶指针不变，栈中元素随栈底指针的变化而动态变化", "C.在栈中，栈底指针不变，栈中元素随栈顶指针的变化而动态变化", "D.以上说法均不正确"],
+                correct: "C",
+                category: "数据结构与算法"
+            },
+            {
+                q: "228. 某二叉树共有7个结点，其中叶子结点只有1个，则该二叉树的深度为（假设根结点在第1层）",
+                options: ["A.3", "B.4", "C.6", "D.7"],
+                correct: "D",
+                category: "数据结构与算法"
+            },
+            {
+                q: "229. 设栈的存储空间为S(1:50)，初始状态为top=51。现经过一系列正常的入栈与退栈操作后，top=50，现在再进行一次退栈，则top值是",
+                options: ["A.51", "B.0", "C.49", "D.50"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "230. 下列与队列结构有关联的是",
+                options: ["A.函数的递归调用", "B.数组元素的引用", "C.多重循环的执行", "D.先到先服务的作业调度"],
+                correct: "D",
+                category: "数据结构与算法"
+            },
+            {
+                q: "231. 对下列二叉树进行前序遍历的结果为",
+                options: ["A.DYBEAFCZX", "B.YDEBFZXCA", "C.ABDYECFZX", "D.ABCDEFXYZ"],
+                correct: "C",
+                category: "数据结构与算法"
+            },
+            {
+                q: "232. 一个栈的初始状态为空，现将元素1,2,3,A,B,C依次入栈，然后再依次出栈，则元素出栈的顺序是",
+                options: ["A.1,2,3,A,B,C", "B.C,B,A,1,2,3", "C.C,B,A,3,2,1", "D.1,2,3,C,B,A"],
+                correct: "C",
+                category: "数据结构与算法"
+            },
+            {
+                q: "233. 设顺序表的长度为n。下列算法中，最坏情况下比较次数小于n的是",
+                options: ["A.寻找最大项", "B.堆排序", "C.快速排序", "D.顺序查找法"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "234. 设栈的顺序存储空间为S(1:m)，初始状态为top=m+1。现经过一系列正常的入栈与退栈操作后，top=20，则栈中的元素个数为",
+                options: ["A.30", "B.20", "C.m-19", "D.m-20"],
+                correct: "C",
+                category: "数据结构与算法"
+            },
+            {
+                q: "235. 某二叉树的后序遍历序列与中序遍历序列相同，均为ABCDEF，则按层次输出（同一层从左到右）的序列为",
+                options: ["A.FEDCBA", "B.CBAFED", "C.DEFCBA", "D.ABCDEF"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "236. 循环队列的存储空间为Q(1:200)，初始状态为front=rear=200。经过一系列正常的入队与退队操作后，front=rear=1，则循环队列中的元素个数为",
+                options: ["A.0或200", "B.1", "C.2", "D.199"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "237. 设栈的顺序存储空间为S(1:m)，初始状态为top=0。现经过一系列正常的入栈与退栈操作后，top=m+1，则栈中的元素个数为",
+                options: ["A.不可能", "B.m+1", "C.0", "D.m"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "238. 下列排序法中，最坏情况下时间复杂度最小的是",
+                options: ["A.堆排序", "B.快速排序", "C.希尔排序", "D.冒泡排序"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "239. 某二叉树的前序遍历序列与中序遍历序列相同，均为ABCDEF，则按层次输出（同一层从左到右）的序列为",
+                options: ["A.ABCDEF", "B.BCDEF", "C.FEDCBA", "D.DEFCBA"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "240. 下列叙述中正确的是",
+                options: ["A.对数据进行压缩存储会降低算法的空间复杂度", "B.算法的优化主要通过程序的编制技巧来实现", "C.算法的复杂度与问题的规模无关", "D.数值型算法只需考虑计算结果的可靠性"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "241. 下列排序法中，每经过一次元素的交换会产生新的逆序的是",
+                options: ["A.快速排序", "B.冒泡排序", "C.简单插入排序", "D.简单选择排序"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "242. 某带链的队列初始状态为front=rear=NULL。经过一系列正常的入队与退队操作后，front=rear=10。该队列中的元素个数为",
+                options: ["A.1", "B.0", "C.1或0", "D.不确定"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "243. 某完全二叉树按层次输出（同一层从左到右）的序列为ABCDEFGH。该完全二叉树的前序序列为",
+                options: ["A.ABDHECFG", "B.ABCDEFGH", "C.HDBEAFCG", "D.HDEBFGCA"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "244. 在长度为n的顺序表中查找一个元素，假设需要查找的元素一定在表中，并且元素出现在表中每个位置上的可能性是相同的，则在平均情况下需要比较的次数为",
+                options: ["A.n", "B.(n+1)/2", "C.3n/4", "D.n/4"],
+                correct: "B",
+                category: "数据结构与算法"
+            },
+            {
+                q: "245. 设非空二叉树的所有子树中，其左子树上的结点值均小于根结点值，而右子树上的结点值均不小于根结点值，则称该二叉树为排序二叉树。对排序二叉树的遍历结果为有序序列的是",
+                options: ["A.中序序列", "B.前序序列", "C.后序序列", "D.前序序列或后序序列"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "246. 循环队列的存储空间为Q(1:50)，初始状态为front=rear=50。经过一系列正常的入队与退队操作后，front=rear=25，此后又插入一个元素，则循环队列中的元素个数为",
+                options: ["A.1或50且产生上溢错误", "B.51", "C.26", "D.2"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "247. 下列算法中均以比较作为基本运算，则平均情况与最坏情况下的时间复杂度相同的是",
+                options: ["A.在顺序存储的线性表中寻找最大项", "B.在顺序存储的线性表中进行顺序查找", "C.在顺序存储的有序表中进行对分查找", "D.在链式存储的有序表中进行查找"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "248. 在具有2n个结点的完全二叉树中，叶子结点个数为",
+                options: ["A.n", "B.n+1", "C.n-1", "D.n/2"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "249. 下列叙述中正确的是",
+                options: ["A.在栈中，栈顶指针的动态变化决定栈中元素的个数", "B.在循环队列中，队尾指针的动态变化决定队列的长度", "C.在循环链表中，头指针和链尾指针的动态变化决定链表的长度", "D.在线性链表中，头指针和链尾指针的动态变化决定链表的长度"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "250. 循环队列的存储空间为Q(1:40)，初始状态为front=rear=40。经过一系列正常的入队与退队操作后，front=rear=15，此后又退出一个元素，则循环队列中的元素个数为",
+                options: ["A.39，或0且产生下溢错误", "B.14", "C.40", "D.15"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "251. 下列叙述中正确的是",
+                options: ["A.在循环队列中，队头指针和队尾指针的动态变化决定队列的长度", "B.在循环队列中，队尾指针的动态变化决定队列的长度", "C.在带链的队列中，队头指针与队尾指针的动态变化决定队列的长度", "D.在带链的栈中，栈顶指针的动态变化决定栈中元素的个数"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "252. 设栈的存储空间为S(1:60)，初始状态为top=61。现经过一系列正常的入栈与退栈操作后，top=1，则栈中的元素个数为",
+                options: ["A.60", "B.59", "C.0", "D.1"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "253. 设顺序表的长度为n。下列排序方法中，最坏情况下比较次数小于n(n-1)/2的是",
+                options: ["A.堆排序", "B.快速排序", "C.简单插入排序", "D.冒泡排序"],
+                correct: "A",
+                category: "数据结构与算法"
+            },
+            {
+                q: "254. 下列叙述中正确的是",
+                options: ["A.一个算法的空间复杂度大，则其时间复杂度也必定大", "B.一个算法的空间复杂度大，则其时间复杂度必定小", "C.一个算法的时间复杂度大，则其空间复杂度必定小", "D.算法的时间复杂度与空间复杂度没有直接关系"],
+                correct: "D",
+                category: "数据结构与算法"
+            },
+            // 3-5 数据库设计基础 255-300题
+            {
+                q: "255. 一间宿舍可住多个学生，则实体宿舍和学生之间的联系是",
+                options: ["A.一对一", "B.一对多", "C.多对一", "D.多对多"],
+                correct: "B",
+                category: "数据库设计基础"
+            },
+            {
+                q: "256. 在数据管理技术发展的三个阶段中，数据共享最好的是",
+                options: ["A.人工管理阶段", "B.文件系统阶段", "C.数据库系统阶段", "D.三个阶段相同"],
+                correct: "C",
+                category: "数据库设计基础"
+            },
+            {
+                q: "257. 有三个关系R、S和T如下，该操作是",
+                options: ["A.笛卡尔积", "B.交", "C.并", "D.自然连接"],
+                correct: "D",
+                category: "数据库设计基础"
+            },
+            {
+                q: "258. 数据库应用系统中的核心问题是",
+                options: ["A.数据库设计", "B.数据库系统设计", "C.数据库维护", "D.数据库管理员培训"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "259. 有两个关系R，S如下：由关系R通过运算得到关系S，则所使用的运算为",
+                options: ["A.选择", "B.投影", "C.插入", "D.连接"],
+                correct: "B",
+                category: "数据库设计基础"
+            },
+            {
+                q: "260. 在数据库设计中，将E-R图转换成关系数据模型的过程属于",
+                options: ["A.需求分析阶段", "B.概念设计阶段", "C.逻辑设计阶段", "D.物理设计阶段"],
+                correct: "C",
+                category: "数据库设计基础"
+            },
+            {
+                q: "261. 有三个关系R、S和T如下：由关系R和S通过运算得到关系T，则所使用的运算为",
+                options: ["A.并", "B.自然连接", "C.笛卡尔积", "D.交"],
+                correct: "D",
+                category: "数据库设计基础"
+            },
+            {
+                q: "262. 设有表示学生选课的三张表，学生S（学号，姓名，性别，年龄，身份证号），课程C（课号，课名），选课SC（学号，课号，成绩），则表SC的关键字（键或码）为",
+                options: ["A.课号，成绩", "B.学号，成绩", "C.学号，课号", "D.学号，姓名，成绩"],
+                correct: "C",
+                category: "数据库设计基础"
+            },
+            {
+                q: "263. 数据库管理系统是",
+                options: ["A.操作系统的一部分", "B.在操作系统支持下的系统软件", "C.一种编译系统", "D.一种操作系统"],
+                correct: "B",
+                category: "数据库设计基础"
+            },
+            {
+                q: "264. 在E-R图中，用来表示实体联系的图形是",
+                options: ["A.椭圆形", "B.矩形", "C.菱形", "D.三角形"],
+                correct: "C",
+                category: "数据库设计基础"
+            },
+            {
+                q: "265. 在关系模型中，每一个二维表称为一个",
+                options: ["A.关系", "B.属性", "C.元组", "D.主码（键）"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "266. 一个工作人员可以使用多台计算机，而一台计算机可被多个人使用，则实体工作人员与实体计算机之间的联系是",
+                options: ["A.一对一", "B.一对多", "C.多对多", "D.多对一"],
+                correct: "C",
+                category: "数据库设计基础"
+            },
+            {
+                q: "267. 数据库设计中反映用户对数据要求的模式是",
+                options: ["A.内模式", "B.概念模式", "C.外模式", "D.设计模式"],
+                correct: "C",
+                category: "数据库设计基础"
+            },
+            {
+                q: "268. 定义学生选修课程的关系模式如下：S(S#,Sn,Sd,SA)，C(C#,Cn,P#)，SC(S#,C#,G)。检索选修了课程号为2且成绩不及格的学生的姓名的表达式是",
+                options: ["A.πSn(πS#(σC#=2∧G<60(SC))⋈S)", "B.πSn(πS#(σC#=2∧G<60(SC)))", "C.σC#=2∧G<60(SC)", "D.πSn(πS#(σC#=2∧G<60(SC))⋈πS#(S))"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "269. 学生和课程的关系模式定义为：S(S#,Sn,Sd,De,Sa)，C(C#,Cn,P#)，SC(S#,C#,G)。关系中包含对主属性传递依赖的是",
+                options: ["A.关系模式S，其中De对主属性S#存在传递依赖", "B.关系模式S，其中Sn对主属性S#存在传递依赖", "C.关系模式C，其中Cn对主属性C#存在传递依赖", "D.关系模式SC，其中G对主属性S#存在传递依赖"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "270. 在下列模式中，能够给出数据库物理存储结构与物理存取方法的是",
+                options: ["A.外模式", "B.内模式", "C.概念模式", "D.逻辑模式"],
+                correct: "B",
+                category: "数据库设计基础"
+            },
+            {
+                q: "271. 一般情况下，当对关系R和S进行自然连接时，要求R和S含有一个或者多个共有的",
+                options: ["A.记录", "B.行", "C.属性", "D.元组"],
+                correct: "C",
+                category: "数据库设计基础"
+            },
+            {
+                q: "272. S(S#,Sn,Sex,Age,D#,Da)，该关系的范式最高是",
+                options: ["A.1NF", "B.2NF", "C.3NF", "D.BCNF"],
+                correct: "B",
+                category: "数据库设计基础"
+            },
+            {
+                q: "273. 有三个关系R、S和T如下：则由关系R和S得到关系T的操作是",
+                options: ["A.自然连接", "B.并", "C.交", "D.差"],
+                correct: "D",
+                category: "数据库设计基础"
+            },
+            {
+                q: "274. 在关系数据库中，用来表示实体间联系的是",
+                options: ["A.属性", "B.二维表", "C.网状结构", "D.树状结构"],
+                correct: "B",
+                category: "数据库设计基础"
+            },
+            {
+                q: "275. 公司中有多个部门和多名职员，每个职员只能属于一个部门，一个部门可以有多名职员。则实体部门和职员间的联系是",
+                options: ["A.1:1联系", "B.m:1联系", "C.1:m联系", "D.m:n联系"],
+                correct: "C",
+                category: "数据库设计基础"
+            },
+            {
+                q: "276. 有两个关系R和S如下：则由关系R得到关系S的操作是",
+                options: ["A.选择", "B.投影", "C.自然连接", "D.并"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "277. 数据字典(DD)所定义的对象都包含于",
+                options: ["A.数据流图（DFD图）", "B.程序流程图", "C.软件结构图", "D.方框图"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "278. 下面描述中不属于数据库系统特点的是",
+                options: ["A.数据共享", "B.数据完整性", "C.数据冗余度高", "D.数据独立性高"],
+                correct: "C",
+                category: "数据库设计基础"
+            },
+            {
+                q: "279. 在关系表中，属性值必须是另一个表主键的有效值或空值，这样的属性是",
+                options: ["A.外键", "B.候选键", "C.主键", "D.方向键"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "280. 关系数据库规范化的目的是为了解决关系数据库中的",
+                options: ["A.插入、删除异常及数据冗余问题", "B.查询速度低的问题", "C.数据操作复杂的问题", "D.数据安全性和完整性保障的问题"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "281. 按照传统的数据模型分类，数据库系统可分为",
+                options: ["A.层次、网状和关系", "B.大型、中型和小型", "C.西文、中文和兼容", "D.数据、图形和多媒体"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "282. 下面不属于数据库系统特点的是",
+                options: ["A.数据冗余度高", "B.数据具有完整性", "C.数据共享性好", "D.数据独立性高"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "283. 一名员工可以使用多台计算机，每台计算机只能由一名员工使用，则实体员工和计算机间的联系是",
+                options: ["A.一对多", "B.多对多", "C.多对一", "D.一对一"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "284. 第二范式是在第一范式的基础上消除了",
+                options: ["A.非主属性对键的部分函数依赖", "B.非主属性对键的传递函数依赖", "C.非主属性对键的完全函数依赖", "D.多值依赖"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "285. 数据库管理系统的基本功能不包括",
+                options: ["A.数据库和网络中其他系统的通信", "B.数据库定义", "C.数据库的建立和维护", "D.数据库访问"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "286. 在关系数据库设计中，关系模式是用来记录用户数据的",
+                options: ["A.二维表", "B.视图", "C.属性", "D.实体"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "287. 定义学生、教师和课程的关系模式 STC(SNO, SN, SA, TN, CN, G)，则该关系为",
+                options: ["A.第一范式", "B.第二范式", "C.第三范式", "D.BCNF范式"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "288. 下列关于数据库特点的说法中正确的是",
+                options: ["A.数据能共享且独立性高", "B.数据能共享但数据冗余很高", "C.能保证数据完整性但降低了安全性", "D.数据独立性高但不能实现共享"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "289. 将实体-联系模型转换为关系模型时，实体之间多对多联系在关系模型中的实现方式是",
+                options: ["A.建立新的关系", "B.建立新的属性", "C.增加新的关键字", "D.建立新的实体"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "290. 定义学生、教师和课程的关系模式S(S#,Sn,Sd,Dc,SA)，C(C#,Cn,P#)，SC(S#,C#,G)。包含对非主属性部分依赖的关系是",
+                options: ["A.S(S#,Sn,Sd,Dc,SA)", "B.C(C#,Cn,P#)", "C.SC(S#,C#,G)", "D.以上都不正确"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "291. 数据库三级模式体系结构的划分有利于保持数据库的",
+                options: ["A.数据独立性", "B.数据安全性", "C.结构规范化", "D.操作可行性"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "292. 在数据库管理系统提供的数据语言中，负责数据模式定义的是",
+                options: ["A.数据管理语言", "B.数据操纵语言", "C.数据控制语言", "D.数据定义语言"],
+                correct: "D",
+                category: "数据库设计基础"
+            },
+            {
+                q: "293. 由关系R1和R2得到关系R3的操作是",
+                options: ["A.等值连接", "B.并", "C.笛卡尔积", "D.交"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "294. 在数据库中存储的是",
+                options: ["A.数据以及数据之间的联系", "B.数据模型", "C.操作信息", "D.数据的操作"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "295. 将数据库的结构划分成多个层次，是为了提高数据库的",
+                options: ["A.逻辑独立性和物理独立性", "B.数据处理并发性", "C.管理规范性", "D.数据共享"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "296. 在进行逻辑设计时，将E-R图中实体之间联系转换为关系数据库的",
+                options: ["A.关系", "B.元组", "C.属性", "D.属性的值域"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "297. 现有表示患者和医疗的关系如下：P(P#,Pn,Pg,By)，Tr(P#,D#,Date,Rt)。检索在1号医生处就诊的病人姓名的表达式是",
+                options: ["A.πPn(πP#(σD#=1(Tr))⋈P)", "B.πP#(σD#=1(Tr))", "C.πPn(P)", "D.πPn(Tr⋈P)"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "298. 有三个关系R、S和T如下，则由关系R和S得到T的操作是",
+                options: ["A.并", "B.投影", "C.交", "D.选择"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "299. 运动会中一个运动项目可以有多名运动员参加，一个运动员可以参加多个项目，则实体项目和运动员之间的联系是",
+                options: ["A.多对多", "B.一对多", "C.多对一", "D.一对一"],
+                correct: "A",
+                category: "数据库设计基础"
+            },
+            {
+                q: "300. 下列关于数据库系统的叙述中，正确的是",
+                options: ["A.数据库系统减少了数据冗余", "B.数据库系统避免了一切冗余", "C.数据库系统中数据的一致性是指数据类型一致", "D.数据库系统比文件系统能管理更多的数据"],
+                correct: "A",
+                category: "数据库设计基础"
+            }
+        ];
+
+        // ==================== 全局变量 ====================
+        let currentIndex = 0;
+        let selectedAnswer = null;
+        let userAnswers = {}; // 记录用户的答案
+        let answeredCount = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+
+        // ==================== 初始化 ====================
+        window.onload = function() {
+            renderQuestion(0);
+            updateStats();
+        };
+
+        // ==================== 渲染题目 ====================
+        function renderQuestion(index) {
+            const question = questions[index];
+
+            // 更新题目信息
+            document.getElementById('questionNumber').textContent = `第 ${index + 1}/300 题`;
+            document.getElementById('categoryTag').textContent = question.category;
+            document.getElementById('questionText').textContent = question.q;
+
+            // 更新进度条
+            const progress = ((index + 1) / 300) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+
+            // 渲染选项
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => selectAnswer(i);
+
+                // 如果已经答过这道题，恢复答题状态
+                if (userAnswers[index] !== undefined) {
+                    const selected = userAnswers[index];
+                    const correct = question.correct;
+
+                    if (String.fromCharCode(65 + i) === selected) {
+                        if (selected === correct) {
+                            btn.classList.add('selected-correct');
+                        } else {
+                            btn.classList.add('selected-wrong');
+                        }
+                    }
+
+                    if (String.fromCharCode(65 + i) === correct) {
+                        btn.classList.add('correct-highlight');
+                    }
+
+                    btn.disabled = true;
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // 隐藏反馈信息
+            document.getElementById('feedback').style.display = 'none';
+
+            // 更新按钮状态
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === 299;
+
+            selectedAnswer = null;
+        }
+
+        // ==================== 选择答案 ====================
+        function selectAnswer(optionIndex) {
+            if (selectedAnswer !== null) return;
+
+            const question = questions[currentIndex];
+            const selected = String.fromCharCode(65 + optionIndex);
+            const correct = question.correct;
+
+            // 记录答案
+            userAnswers[currentIndex] = selected;
+
+            // 更新统计
+            updateStats();
+
+            // 禁用所有选项按钮
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            // 标记所选答案
+            if (selected === correct) {
+                buttons[optionIndex].classList.add('selected-correct');
+                showFeedback('correct', '✓ 答案正确！');
+                correctCount++;
+            } else {
+                buttons[optionIndex].classList.add('selected-wrong');
+                // 标记正确答案
+                const correctIndex = correct.charCodeAt(0) - 65;
+                buttons[correctIndex].classList.add('correct-highlight');
+                showFeedback('wrong', `✗ 答案错误，正确答案是 ${correct}`);
+                wrongCount++;
+            }
+
+            answeredCount++;
+            updateStats();
+
+            selectedAnswer = selected;
+        }
+
+        // ==================== 显示反馈 ====================
+        function showFeedback(type, message) {
+            const feedback = document.getElementById('feedback');
+            const icon = document.getElementById('feedbackIcon');
+            const text = document.getElementById('feedbackText');
+
+            feedback.className = `feedback ${type}`;
+            icon.textContent = type === 'correct' ? '✓' : '✗';
+            text.textContent = message;
+            feedback.style.display = 'flex';
+        }
+
+        // ==================== 重置本题 ====================
+        function resetQuestion() {
+            if (userAnswers[currentIndex] !== undefined) {
+                delete userAnswers[currentIndex];
+                updateStats();
+            }
+
+            // 重置统计
+            answeredCount = Object.keys(userAnswers).length;
+            correctCount = 0;
+            wrongCount = 0;
+
+            // 重新计算正确和错误数量
+            Object.keys(userAnswers).forEach(index => {
+                const ans = userAnswers[index];
+                if (ans === questions[parseInt(index)].correct) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            updateStats();
+            renderQuestion(currentIndex);
+        }
+
+        // ==================== 上一题 ====================
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+            }
+        }
+
+        // ==================== 下一题 ====================
+        function nextQuestion() {
+            if (currentIndex < 299) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            }
+        }
+
+        // ==================== 跳转到指定题号 ====================
+        function jumpToQuestion() {
+            const input = document.getElementById('jumpInput');
+            const num = parseInt(input.value);
+
+            if (num >= 1 && num <= 300) {
+                currentIndex = num - 1;
+                renderQuestion(currentIndex);
+                input.value = '';
+            } else {
+                alert('请输入1-300之间的数字');
+            }
+        }
+
+        // ==================== 更新统计 ====================
+        function updateStats() {
+            answeredCount = Object.keys(userAnswers).length;
+            correctCount = 0;
+            wrongCount = 0;
+
+            Object.keys(userAnswers).forEach(index => {
+                const ans = userAnswers[index];
+                if (ans === questions[parseInt(index)].correct) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            document.getElementById('answeredCount').textContent = answeredCount;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('wrongCount').textContent = wrongCount;
+        }
+
+        // ==================== 键盘快捷键支持 ====================
+        document.addEventListener('keydown', function(e) {
+            // 左右箭头切换题目
+            if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                prevQuestion();
+            } else if (e.key === 'ArrowRight' && currentIndex < 299) {
+                nextQuestion();
+            }
+
+            // 数字键1-4选择答案
+            if (!selectedAnswer && userAnswers[currentIndex] === undefined) {
+                if (e.key >= '1' && e.key <= '4') {
+                    const index = parseInt(e.key) - 1;
+                    selectAnswer(index);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
